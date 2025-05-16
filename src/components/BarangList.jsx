@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
 function BarangList({ list, onDelete, onUpdate }) {
   const [editId, setEditId] = useState(null);
@@ -20,28 +20,38 @@ function BarangList({ list, onDelete, onUpdate }) {
         <li key={barang.id}>
           {editId === barang.id ? (
             <>
-              <input
-                value={editedBarang.nama}
-                onChange={(e) => setEditedBarang({ ...editedBarang, nama: e.target.value })}
-              />
-              <input
-                value={editedBarang.harga}
-                type="number"
-                onChange={(e) => setEditedBarang({ ...editedBarang, harga: e.target.value })}
-              />
-              <select
-                value={editedBarang.kategori}
-                onChange={(e) =>
-                  setEditedBarang({ ...editedBarang, kategori: e.target.value })
-                }
-              >
-                <option value="Makanan">Makanan</option>
-                <option value="Minuman">Minuman</option>
-                <option value="Rokok">Rokok</option>
-                <option value="Lainnya">Lainnya</option>
-              </select>
-              <button onClick={handleUpdate}>Simpan</button>
-              <button onClick={() => setEditId(null)}>Batal</button>
+              <div className="form-buttons">
+                <input
+                  value={editedBarang.nama}
+                  onChange={(e) =>
+                    setEditedBarang({ ...editedBarang, nama: e.target.value })
+                  }
+                />
+                <input
+                  value={editedBarang.harga}
+                  type="number"
+                  onChange={(e) =>
+                    setEditedBarang({ ...editedBarang, harga: e.target.value })
+                  }
+                />
+                <select
+                  value={editedBarang.kategori}
+                  onChange={(e) =>
+                    setEditedBarang({
+                      ...editedBarang,
+                      kategori: e.target.value,
+                    })
+                  }
+                >
+                  <option value="Makanan">Makanan</option>
+                  <option value="Minuman">Minuman</option>
+                  <option value="Rokok">Rokok</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+
+                <button onClick={handleUpdate}>Simpan</button>
+                <button onClick={() => setEditId(null)}>Batal</button>
+              </div>
             </>
           ) : (
             <>
